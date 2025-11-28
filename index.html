@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Administración de Redes - UTS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🌐 Lab Redes UTS</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#topologia">Topología</a></li>
+                <li><a href="#requerimientos">Requerimientos</a></li>
+                <li><a href="#progreso">Progreso</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sección Hero / Inicio -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-in">Laboratorio de Administración de Redes</h1>
+            <p class="hero-subtitle animate-fade-in-delay">Unidades Tecnológicas de Santander</p>
+            <div class="hero-description animate-fade-in-delay-2">
+                <p>
+                    Este laboratorio presenta una topología de red diseñada para implementar y gestionar 
+                    servicios de red avanzados. El proyecto incluye configuración de enrutamiento dinámico, 
+                    implementación de múltiples servidores especializados, segmentación mediante VLANs y 
+                    políticas de seguridad mediante ACLs.
+                </p>
+                <p>
+                    La topología propuesta simula un entorno empresarial real donde se gestionan diferentes 
+                    servicios críticos de red, permitiendo a los estudiantes aplicar conocimientos teóricos 
+                    en un escenario práctico y controlado.
+                </p>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- Sección Topología -->
+    <section id="topologia" class="topology-section">
+        <div class="container">
+            <h2 class="section-title">Topología de Red</h2>
+            <p class="section-subtitle">Arquitectura propuesta para el laboratorio</p>
+            
+            <div class="topology-container">
+                <div class="topology-diagram" id="topologyDiagram">
+                    <!-- Router Central -->
+                    <div class="device router-central" data-device="Router Central 2911">
+                        <div class="device-icon">🔄</div>
+                        <div class="device-label">Router Central<br>2911</div>
+                    </div>
+
+                    <!-- Rama Izquierda -->
+                    <!-- Router 1 -->
+                    <div class="device router router-1" data-device="Router1 2911">
+                        <div class="device-icon">🔄</div>
+                        <div class="device-label">Router1<br>2911</div>
+                    </div>
+
+                    <!-- Switch 1 -->
+                    <div class="device switch switch-1" data-device="Switch1">
+                        <div class="device-icon">🔀</div>
+                        <div class="device-label">Switch1<br>2960-24TT</div>
+                    </div>
+
+                    <!-- PCs VLAN 1 -->
+                    <div class="device pc pc-0" data-device="PC0">
+                        <div class="device-icon">💻</div>
+                        <div class="device-label">PC0<br>VLAN 1</div>
+                    </div>
+                    <div class="device pc pc-1" data-device="PC1">
+                        <div class="device-icon">💻</div>
+                        <div class="device-label">PC1<br>VLAN 1</div>
+                    </div>
+
+                    <!-- Rama Central -->
+                    <!-- Switch 2 (Servicios) -->
+                    <div class="device switch switch-2" data-device="Switch2">
+                        <div class="device-icon">🔀</div>
+                        <div class="device-label">Switch2<br>2960-24TT</div>
+                    </div>
+
+                    <!-- Servicios conectados al Switch2 -->
+                    <div class="device server server-ntp" data-device="Servidor NTP">
+                        <div class="device-icon">⏰</div>
+                        <div class="device-label">NTP</div>
+                    </div>
+                    <div class="device server server-aaa" data-device="Servidor AAA">
+                        <div class="device-icon">🔐</div>
+                        <div class="device-label">AAA</div>
+                    </div>
+                    <div class="device server server-pihole" data-device="Servidor PI-HOLE">
+                        <div class="device-icon">🛡️</div>
+                        <div class="device-label">PI-HOLE</div>
+                    </div>
+                    <div class="device server server-web" data-device="Servidor WEB">
+                        <div class="device-icon">🌐</div>
+                        <div class="device-label">WEB</div>
+                    </div>
+                    <div class="device server server-syslog" data-device="Servidor SysLog">
+                        <div class="device-icon">📋</div>
+                        <div class="device-label">SysLog</div>
+                    </div>
+                    <div class="device server server-ppp" data-device="Servidor PPP">
+                        <div class="device-icon">📡</div>
+                        <div class="device-label">PPP</div>
+                    </div>
+                    <div class="device server server-zabbix" data-device="Servidor Zabbix">
+                        <div class="device-icon">📊</div>
+                        <div class="device-label">Zabbix</div>
+                    </div>
+                    <div class="device server server-ftp" data-device="Servidor FTP">
+                        <div class="device-icon">📁</div>
+                        <div class="device-label">FTP</div>
+                    </div>
+
+                    <!-- Rama Derecha -->
+                    <!-- Router 3 -->
+                    <div class="device router router-3" data-device="Router3 2911">
+                        <div class="device-icon">🔄</div>
+                        <div class="device-label">Router3<br>2911</div>
+                    </div>
+
+                    <!-- Switch 3 -->
+                    <div class="device switch switch-3" data-device="Switch3">
+                        <div class="device-icon">🔀</div>
+                        <div class="device-label">Switch3<br>2960-24TT</div>
+                    </div>
+
+                    <!-- PCs VLAN 2 -->
+                    <div class="device pc pc-2" data-device="PC2">
+                        <div class="device-icon">💻</div>
+                        <div class="device-label">PC2<br>VLAN 2</div>
+                    </div>
+                    <div class="device pc pc-3" data-device="PC3">
+                        <div class="device-icon">💻</div>
+                        <div class="device-label">PC3<br>VLAN 2</div>
+                    </div>
+
+                    <!-- Conexiones SVG -->
+                    <svg class="connections" id="connections">
+                        <!-- Router Central a Router1 (izquierda) -->
+                        <line class="connection" x1="50%" y1="8%" x2="20%" y2="35%"></line>
+                        <!-- Router1 a Switch1 -->
+                        <line class="connection" x1="20%" y1="45%" x2="20%" y2="55%"></line>
+                        <!-- Switch1 a PCs VLAN 1 -->
+                        <line class="connection" x1="20%" y1="65%" x2="15%" y2="75%"></line>
+                        <line class="connection" x1="20%" y1="65%" x2="25%" y2="75%"></line>
+                        
+                        <!-- Router Central a Switch2 (centro) -->
+                        <line class="connection" x1="50%" y1="8%" x2="50%" y2="35%"></line>
+                        <!-- Switch2 a Servicios (grid 4x2) -->
+                        <!-- Fila superior: NTP, AAA, PI-HOLE, WEB -->
+                        <line class="connection" x1="50%" y1="45%" x2="40%" y2="75%"></line>
+                        <line class="connection" x1="50%" y1="45%" x2="46%" y2="75%"></line>
+                        <line class="connection" x1="50%" y1="45%" x2="54%" y2="75%"></line>
+                        <line class="connection" x1="50%" y1="45%" x2="60%" y2="75%"></line>
+                        <!-- Fila inferior: SysLog, PPP, Zabbix, FTP -->
+                        <line class="connection" x1="50%" y1="45%" x2="40%" y2="85%"></line>
+                        <line class="connection" x1="50%" y1="45%" x2="46%" y2="85%"></line>
+                        <line class="connection" x1="50%" y1="45%" x2="54%" y2="85%"></line>
+                        <line class="connection" x1="50%" y1="45%" x2="60%" y2="85%"></line>
+                        
+                        <!-- Router Central a Router3 (derecha) -->
+                        <line class="connection" x1="50%" y1="8%" x2="80%" y2="35%"></line>
+                        <!-- Router3 a Switch3 -->
+                        <line class="connection" x1="80%" y1="45%" x2="80%" y2="55%"></line>
+                        <!-- Switch3 a PCs VLAN 2 -->
+                        <line class="connection" x1="80%" y1="65%" x2="75%" y2="75%"></line>
+                        <line class="connection" x1="80%" y1="65%" x2="85%" y2="75%"></line>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Requerimientos -->
+    <section id="requerimientos" class="requirements-section">
+        <div class="container">
+            <h2 class="section-title">Requerimientos del Proyecto</h2>
+            <p class="section-subtitle">Marque cada elemento completado para ver el progreso</p>
+            
+            <div class="requirements-grid">
+                <!-- Enrutamiento -->
+                <div class="requirement-card">
+                    <h3>🔀 Enrutamiento</h3>
+                    <div class="requirement-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="requirement-checkbox" data-category="enrutamiento">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Enrutamiento EIGRP configurado</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Servidores -->
+                <div class="requirement-card">
+                    <h3>🖥️ Servidores</h3>
+                    <div class="requirement-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="requirement-checkbox" data-category="servidores">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Servidor NTP</span>
+                        </label>
+                    </div>
+                    <div class="requirement-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="requirement-checkbox" data-category="servidores">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Servidor AAA</span>
+                        </label>
+                    </div>
+                    <div class="requirement-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="requirement-checkbox" data-category="servidores">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Servidor PI-HOLE</span>
+                        </label>
+                    </div>
+                    <div class="requirement-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="requirement-checkbox" data-category="servidores">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Servidor WEB</span>
+                        </label>
+                    </div>
+                    <div class="requirement-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="requirement-checkbox" data-category="servidores">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Servidor SysLog</span>
+                        </label>
+                    </div>
+                    <div class="requirement-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="requirement-checkbox" data-category="servidores">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Servidor PPP</span>
+                        </label>
+                    </div>
+                    <div class="requirement-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="requirement-checkbox" data-category="servidores">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Servidor Zabbix</span>
+                        </label>
+                    </div>
+                    <div class="requirement-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="requirement-checkbox" data-category="servidores">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Servidor FTP</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Seguridad y Configuración -->
+                <div class="requirement-card">
+                    <h3>🔒 Seguridad y Configuración</h3>
+                    <div class="requirement-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="requirement-checkbox" data-category="seguridad">
+                            <span class="checkmark"></span>
+                            <span class="label-text">ACLs configuradas para limitar acceso a servidores</span>
+                        </label>
+                    </div>
+                    <div class="requirement-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="requirement-checkbox" data-category="seguridad">
+                            <span class="checkmark"></span>
+                            <span class="label-text">VLAN 1 configurada</span>
+                        </label>
+                    </div>
+                    <div class="requirement-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="requirement-checkbox" data-category="seguridad">
+                            <span class="checkmark"></span>
+                            <span class="label-text">VLAN 2 configurada</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Progreso -->
+    <section id="progreso" class="progress-section">
+        <div class="container">
+            <h2 class="section-title">Progreso del Proyecto</h2>
+            
+            <div class="progress-container">
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h3>Progreso General</h3>
+                        <span class="progress-percentage" id="progressPercentage">0%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                    <div class="progress-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Completados:</span>
+                            <span class="stat-value" id="completedCount">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total:</span>
+                            <span class="stat-value" id="totalCount">12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grade-card">
+                    <div class="grade-icon">⭐</div>
+                    <h3>Nota Merecida</h3>
+                    <div class="grade-value">5.0</div>
+                    <p class="grade-description">Excelente trabajo en el laboratorio</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Laboratorio de Administración de Redes - Unidades Tecnológicas de Santander</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
